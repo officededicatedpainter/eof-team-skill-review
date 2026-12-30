@@ -3,20 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Team Skills Review — Dedicated Painter Limited</title>
+  <title>Team Skills Review</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f6f7f8;
       --card: #ffffff;
-      --ink: #16202a;
-      --muted: #5c6b7a;
-      --line: #dce2e8;
-      --brand: #1b4965;
-      --brand-soft: #eef5f9;
-      --warn: #b47b00;
-      --warn-bg: #fff8e6;
-      --ok: #1f7a4c;
-      --ok-bg: #eaf7f0;
+      --ink: #1b2228;
+      --muted: #66737e;
+      --line: #e2e6ea;
+      --amber: #c78600;
+      --green: #1d7a4c;
+      --accent: #1f4e78;
+      --accent-soft: #eef4fa;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,430 +22,437 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
     }
-    .wrap {
-      max-width: 820px;
+    .container {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 20px 16px 72px;
+      padding: 20px 14px 80px;
     }
-    header {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-    h1 { margin: 0 0 4px; font-size: 1.35rem; }
-    .sub { color: var(--muted); font-size: 0.92rem; margin: 0; }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font: inherit;
-      color: var(--ink);
-      background: #fff;
-      min-height: 78px;
-      resize: vertical;
-    }
-    .group-title {
-      margin: 22px 0 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--brand);
-      letter-spacing: 0.02em;
-    }
-    .member-row {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .top-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 8px;
-      text-align: left;
-      cursor: pointer;
-      font: inherit;
+      padding: 18px 20px;
+      margin-bottom: 14px;
     }
-    .member-row:hover { border-color: var(--brand); }
-    .member-name { font-weight: 600; }
-    .member-role { font-size: 0.82rem; color: var(--muted); }
-    .badge {
-      font-size: 0.84rem;
+    h1 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 18px;
+    }
+    .section-label {
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      background: var(--warn-bg);
-      color: var(--warn);
+      color: var(--muted);
+      margin: 20px 0 8px;
     }
-    .badge.done { background: var(--ok-bg); color: var(--ok); }
-    .panel {
+    .row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: var(--ink);
+    }
+    .row:hover { border-color: var(--accent); }
+    .row-name { font-weight: 600; font-size: 0.98rem; }
+    .status-pill {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .status-pill.done { color: var(--green); }
+    .editor {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 18px 20px;
     }
-    .back-btn {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border: none;
-      border-radius: 9px;
-      padding: 8px 12px;
+    .editor.active { display: block; }
+    .list-view.hidden { display: none; }
+    .back-link {
+      border: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
       cursor: pointer;
       margin-bottom: 14px;
     }
-    .scale-note {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border-radius: 10px;
+    .role-line { color: var(--muted); font-size: 0.92rem; margin: 2px 0 12px; }
+    .rubric {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.86rem;
-      margin: 12px 0 18px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
     }
-    .skill-block { margin-bottom: 18px; }
-    .skill-label { font-weight: 600; margin-bottom: 8px; }
-    .scores {
+    .skill-group { margin-bottom: 18px; }
+    .skill-title { font-weight: 600; margin-bottom: 8px; font-size: 0.96rem; }
+    .scale {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 6px;
     }
-    .score-btn {
+    .num-btn {
       border: 1px solid var(--line);
       background: #fff;
+      color: var(--ink);
       border-radius: 8px;
       padding: 10px 0;
       font-weight: 700;
       cursor: pointer;
     }
-    .score-btn.active {
-      background: var(--brand);
+    .num-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      border-color: var(--brand);
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
     }
-    .btn-primary {
-      background: var(--brand);
-      color: #fff;
-      border: none;
-      border-radius: 11px;
-      padding: 12px 18px;
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      resize: vertical;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
       font-weight: 700;
       cursor: pointer;
+      font: inherit;
     }
-    .btn-secondary {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .status { margin-top: 10px; font-size: 0.92rem; font-weight: 600; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .msg { margin-top: 10px; font-weight: 600; font-size: 0.92rem; }
     @media (max-width: 600px) {
-      .scores { grid-template-columns: repeat(5, 1fr); }
+      .scale { grid-template-columns: repeat(5, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <div class="container">
+    <div class="top-card">
       <h1>Team Skills Review</h1>
-      <p class="sub">Private reviews. Tap a name to score.</p>
-    </header>
+      <p class="subtitle">Private reviews. Tap a name to score.</p>
+    </div>
 
-    <main id="app"></main>
+    <div id="listView" class="list-view">
+      <div class="toolbar">
+        <div id="progressText" style="font-weight:700;">Reviewed: 0 / 12</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="exportBtn">Backup JSON</button>
+          <button type="button" class="btn btn-primary" id="saveAllBtn">Save review</button>
+        </div>
+      </div>
+      <div id="saveMsg" class="msg"></div>
+
+      <div class="section-label">Painting</div>
+      <button type="button" class="row" data-id="erik" data-group="Painting" data-name="Phat Vien Tran (Erik)" data-role="Leading Hand / Painting Lead">
+        <span class="row-name">Phat Vien Tran (Erik)</span>
+        <span class="status-pill" id="badge-erik">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="tan" data-group="Painting" data-name="Anh Tan Nguyen (Tan)" data-role="Painter">
+        <span class="row-name">Anh Tan Nguyen (Tan)</span>
+        <span class="status-pill" id="badge-tan">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="van" data-group="Painting" data-name="Nghia Nguyen (Van)" data-role="Painter">
+        <span class="row-name">Nghia Nguyen (Van)</span>
+        <span class="status-pill" id="badge-van">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="agga" data-group="Painting" data-name="Dinh Hoang Tran (Agga)" data-role="Painter">
+        <span class="row-name">Dinh Hoang Tran (Agga)</span>
+        <span class="status-pill" id="badge-agga">Not scored</span>
+      </button>
+
+      <div class="section-label">Plastering & GIB</div>
+      <button type="button" class="row" data-id="quok" data-group="Plastering & GIB" data-name="Tran Nguyen Quoc Dang (Quok)" data-role="Plastering & GIB">
+        <span class="row-name">Tran Nguyen Quoc Dang (Quok)</span>
+        <span class="status-pill" id="badge-quok">Not scored</span>
+      </button>
+
+      <div class="section-label">Subcontractors</div>
+      <button type="button" class="row" data-id="tony" data-group="Subcontractors" data-name="Tony Tran - Viet Brothers Ltd" data-role="Subcontractor">
+        <span class="row-name">Tony Tran - Viet Brothers Ltd</span>
+        <span class="status-pill" id="badge-tony">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="bi" data-group="Subcontractors" data-name="Duy Huy Bui (Bi)" data-role="Subcontractor">
+        <span class="row-name">Duy Huy Bui (Bi)</span>
+        <span class="status-pill" id="badge-bi">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="victor1" data-group="Subcontractors" data-name="Van Thang Tran (Victor 1)" data-role="Subcontractor">
+        <span class="row-name">Van Thang Tran (Victor 1)</span>
+        <span class="status-pill" id="badge-victor1">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="victor2" data-group="Subcontractors" data-name="Van Hoan Pham (Victor 2)" data-role="Subcontractor">
+        <span class="row-name">Van Hoan Pham (Victor 2)</span>
+        <span class="status-pill" id="badge-victor2">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="tam" data-group="Subcontractors" data-name="Thi Bang Tam Luu (Tam)" data-role="Subcontractor">
+        <span class="row-name">Thi Bang Tam Luu (Tam)</span>
+        <span class="status-pill" id="badge-tam">Not scored</span>
+      </button>
+
+      <div class="section-label">Trade Companies</div>
+      <button type="button" class="row" data-id="hvm" data-group="Trade Companies" data-name="HVM Painting Service Ltd" data-role="Trade Company">
+        <span class="row-name">HVM Painting Service Ltd</span>
+        <span class="status-pill" id="badge-hvm">Not scored</span>
+      </button>
+      <button type="button" class="row" data-id="nzil" data-group="Trade Companies" data-name="NZ Interior Labours Ltd" data-role="Trade Company">
+        <span class="row-name">NZ Interior Labours Ltd</span>
+        <span class="status-pill" id="badge-nzil">Not scored</span>
+      </button>
+    </div>
+
+    <div id="editorView" class="editor">
+      <button type="button" class="back-link" id="backBtn">← All team members</button>
+      <h2 id="editorName" style="margin:0;"></h2>
+      <div id="editorRole" class="role-line"></div>
+      <div class="rubric">
+        1-3 learning   4-6 needs some checking   7-8 independent   9-10 can train others. Tap a score again to clear it.
+      </div>
+      <div id="skillsContainer"></div>
+      <div class="field">
+        <label for="canDoAlone">What work can they do on their own?</label>
+        <textarea id="canDoAlone"></textarea>
+      </div>
+      <div class="field">
+        <label for="usuallyAssigned">What work do you usually assign them?</label>
+        <textarea id="usuallyAssigned"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" id="savePersonBtn">Save review</button>
+    </div>
   </div>
 
   <script>
-    const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbywaOVxV6Aeg---FlnAaK-QezayqndKtpz-od-hu2XEHrs0Yj9SBxAHDfpzkkn9qBzt/exec";
-    const STORAGE_KEY = "dpl_eof_skill_review_v2";
-
-    const GROUPS = [
-      {
-        title: "Painting",
-        members: [
-          { id: "erik", name: "Phat Vien Tran (Erik)", role: "Leading Hand / Painting Lead" },
-          { id: "tan", name: "Anh Tan Nguyen (Tan)", role: "Painter" },
-          { id: "van", name: "Nghia Nguyen (Van)", role: "Painter" },
-          { id: "agga", name: "Dinh Hoang Tran (Agga)", role: "Painter" }
-        ]
-      },
-      {
-        title: "Plastering & GIB",
-        members: [
-          { id: "quok", name: "Tran Nguyen Quoc Dang (Quok)", role: "Plastering & GIB" }
-        ]
-      },
-      {
-        title: "Subcontractors",
-        members: [
-          { id: "tony", name: "Tony Tran - Viet Brothers Ltd", role: "Subcontractor" },
-          { id: "bi", name: "Duy Huy Bui (Bi)", role: "Subcontractor" },
-          { id: "victor1", name: "Van Thang Tran (Victor 1)", role: "Subcontractor" },
-          { id: "victor2", name: "Van Hoan Pham (Victor 2)", role: "Subcontractor" },
-          { id: "tam", name: "Thi Bang Tam Luu (Tam)", role: "Subcontractor" }
-        ]
-      },
-      {
-        title: "Trade Companies",
-        members: [
-          { id: "hvm", name: "HVM Painting Service Ltd", role: "Trade Company" },
-          { id: "nzil", name: "NZ Interior Labours Ltd", role: "Trade Company" }
-        ]
-      }
-    ];
-
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbywaOVxV6Aeg---FlnAaK-QezayqndKtpz-od-hu2XEHrs0Yj9SBxAHDfpzkkn9qBzt/exec";
+    const STORAGE_KEY = "dpl_team_skills_review_v4";
     const SKILLS = [
-      { key: "painting", label: "Painting" },
-      { key: "plastering", label: "Plastering and GIB" },
-      { key: "washing", label: "House washing" },
-      { key: "supervising", label: "Supervising and helping team members" }
+      "Painting",
+      "Plastering and GIB",
+      "House washing",
+      "Supervising and helping team members"
     ];
 
-    let state = loadState();
-    let activeMemberId = null;
+    const rows = Array.from(document.querySelectorAll(".row"));
+    const listView = document.getElementById("listView");
+    const editorView = document.getElementById("editorView");
+    const skillsContainer = document.getElementById("skillsContainer");
+    const canDoAloneEl = document.getElementById("canDoAlone");
+    const usuallyAssignedEl = document.getElementById("usuallyAssigned");
+    const saveMsgEl = document.getElementById("saveMsg");
+    const saveAllBtn = document.getElementById("saveAllBtn");
 
-    function loadState() {
+    let data = {};
+    try {
+      data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {
+      data = {};
+    }
+
+    let currentMember = null;
+
+    function persist() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (parsed && typeof parsed === "object" && parsed.items) return parsed;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (_) {}
-      return { items: {} };
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
+    function getRecord(id) {
+      if (!data[id]) data[id] = { scores: {}, canDoAlone: "", usuallyAssigned: "" };
+      return data[id];
     }
 
-    function getMemberItem(id) {
-      if (!state.items[id]) {
-        state.items[id] = { scores: {}, canDoAlone: "", usuallyAssigned: "" };
-      }
-      return state.items[id];
+    function hasReview(rec) {
+      const hasScore = Object.values(rec.scores || {}).some((v) => typeof v === "number");
+      return hasScore || Boolean((rec.canDoAlone || "").trim()) || Boolean((rec.usuallyAssigned || "").trim());
     }
 
-    function isScored(item) {
-      return Object.values(item.scores || {}).some((v) => typeof v === "number")
-        || Boolean(item.canDoAlone && item.canDoAlone.trim())
-        || Boolean(item.usuallyAssigned && item.usuallyAssigned.trim());
-    }
-
-    function findMember(id) {
-      for (const g of GROUPS) {
-        const m = g.members.find((x) => x.id === id);
-        if (m) return { group: g.title, ...m };
-      }
-      return null;
-    }
-
-    function render() {
-      const app = document.getElementById("app");
-      try {
-        if (activeMemberId) {
-          const member = findMember(activeMemberId);
-          if (member) {
-            renderEditor(app, member);
-            return;
-          }
-          activeMemberId = null;
+    function refreshBadges() {
+      let count = 0;
+      rows.forEach((row) => {
+        const id = row.dataset.id;
+        const rec = getRecord(id);
+        const badge = document.getElementById("badge-" + id);
+        const vals = Object.values(rec.scores || {}).filter((v) => typeof v === "number");
+        if (hasReview(rec)) {
+          count += 1;
+          badge.classList.add("done");
+          badge.textContent = vals.length
+            ? "Avg " + (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)
+            : "Notes saved";
+        } else {
+          badge.classList.remove("done");
+          badge.textContent = "Not scored";
         }
-        renderList(app);
-      } catch (err) {
-        app.innerHTML = `<div class="panel" style="color:#b00020;">Unable to display reviews: ${escapeHtml(err.message)}</div>`;
-      }
+      });
+      document.getElementById("progressText").textContent = "Reviewed: " + count + " / " + rows.length;
     }
 
-    function renderList(app) {
-      const total = GROUPS.reduce((sum, g) => sum + g.members.length, 0);
-      const scoredCount = GROUPS.reduce(
-        (sum, g) => sum + g.members.filter((m) => isScored(getMemberItem(m.id))).length,
-        0
-      );
+    function renderSkills(rec) {
+      skillsContainer.innerHTML = "";
+      SKILLS.forEach((skill) => {
+        const group = document.createElement("div");
+        group.className = "skill-group";
 
-      let html = `
-        <div class="actions" style="margin-top:0;margin-bottom:14px;align-items:center;justify-content:space-between;">
-          <div style="font-weight:700;">Reviewed: ${scoredCount} / ${total}</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-secondary" type="button" onclick="exportJson()">Download JSON Backup</button>
-            <button class="btn-primary" type="button" onclick="submitAllToSheets()">Save review</button>
-          </div>
-        </div>
-        <div id="submitStatus" class="status"></div>
-      `;
+        const title = document.createElement("div");
+        title.className = "skill-title";
+        title.textContent = skill;
+        group.appendChild(title);
 
-      for (const group of GROUPS) {
-        html += `<div class="group-title">${escapeHtml(group.title)}</div>`;
-        for (const m of group.members) {
-          const item = getMemberItem(m.id);
-          const done = isScored(item);
-          const vals = Object.values(item.scores || {}).filter((v) => typeof v === "number");
-          const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : null;
-          html += `
-            <button class="member-row" type="button" onclick="openMember('${m.id}')">
-              <div>
-                <div class="member-name">${escapeHtml(m.name)}</div>
-                <div class="member-role">${escapeHtml(m.role)}</div>
-              </div>
-              <span class="badge ${done ? "done" : ""}">${done ? `Avg ${avg}` : "Not scored"}</span>
-            </button>
-          `;
+        const scale = document.createElement("div");
+        scale.className = "scale";
+        const selected = rec.scores[skill];
+
+        for (let n = 1; n <= 10; n += 1) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num-btn" + (selected === n ? " selected" : "");
+          btn.textContent = String(n);
+          btn.addEventListener("click", () => {
+            if (rec.scores[skill] === n) {
+              delete rec.scores[skill];
+            } else {
+              rec.scores[skill] = n;
+            }
+            persist();
+            renderSkills(rec);
+            refreshBadges();
+          });
+          scale.appendChild(btn);
         }
+
+        group.appendChild(scale);
+        skillsContainer.appendChild(group);
+      });
+    }
+
+    rows.forEach((row) => {
+      row.addEventListener("click", () => {
+        currentMember = {
+          id: row.dataset.id,
+          group: row.dataset.group,
+          name: row.dataset.name,
+          role: row.dataset.role
+        };
+        const rec = getRecord(currentMember.id);
+        document.getElementById("editorName").textContent = currentMember.name;
+        document.getElementById("editorRole").textContent = currentMember.group + " · " + currentMember.role;
+        canDoAloneEl.value = rec.canDoAlone || "";
+        usuallyAssignedEl.value = rec.usuallyAssigned || "";
+        renderSkills(rec);
+        listView.classList.add("hidden");
+        editorView.classList.add("active");
+        window.scrollTo(0, 0);
+      });
+    });
+
+    function saveCurrentAndReturn() {
+      if (currentMember) {
+        const rec = getRecord(currentMember.id);
+        rec.canDoAlone = canDoAloneEl.value;
+        rec.usuallyAssigned = usuallyAssignedEl.value;
+        persist();
+        refreshBadges();
       }
-      app.innerHTML = html;
+      currentMember = null;
+      editorView.classList.remove("active");
+      listView.classList.remove("hidden");
     }
 
-    function renderEditor(app, member) {
-      const item = getMemberItem(member.id);
-      let blocks = "";
+    document.getElementById("backBtn").addEventListener("click", saveCurrentAndReturn);
+    document.getElementById("savePersonBtn").addEventListener("click", saveCurrentAndReturn);
 
-      for (const skill of SKILLS) {
-        const current = item.scores[skill.key];
-        let buttons = "";
-        for (let n = 1; n <= 10; n++) {
-          buttons += `
-            <button
-              type="button"
-              class="score-btn ${current === n ? "active" : ""}"
-              onclick="toggleScore('${member.id}', '${skill.key}', ${n})"
-            >${n}</button>
-          `;
-        }
-        blocks += `
-          <div class="skill-block">
-            <div class="skill-label">${escapeHtml(skill.label)}</div>
-            <div class="scores">${buttons}</div>
-          </div>
-        `;
-      }
-
-      app.innerHTML = `
-        <div class="panel">
-          <button class="back-btn" type="button" onclick="closeMember()">← All team members</button>
-          <h2 style="margin:0;">${escapeHtml(member.name)}</h2>
-          <div class="member-role">${escapeHtml(member.group)} · ${escapeHtml(member.role)}</div>
-          <div class="scale-note">
-            1–3 learning · 4–6 needs some checking · 7–8 independent · 9–10 can train others. Tap a score again to clear it.
-          </div>
-          ${blocks}
-          <div class="skill-block">
-            <label for="alone">What work can they do on their own?</label>
-            <textarea id="alone" oninput="updateNote('${member.id}', 'canDoAlone', this.value)">${escapeHtml(item.canDoAlone || "")}</textarea>
-          </div>
-          <div class="skill-block">
-            <label for="assigned">What work do you usually assign them?</label>
-            <textarea id="assigned" oninput="updateNote('${member.id}', 'usuallyAssigned', this.value)">${escapeHtml(item.usuallyAssigned || "")}</textarea>
-          </div>
-          <div class="actions">
-            <button class="btn-primary" type="button" onclick="closeMember()">Save review</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (c) => ({
-        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
-      }[c]));
-    }
-
-    function openMember(id) { activeMemberId = id; render(); window.scrollTo(0, 0); }
-    function closeMember() { activeMemberId = null; saveState(); render(); }
-
-    function toggleScore(memberId, skillKey, value) {
-      const item = getMemberItem(memberId);
-      if (item.scores[skillKey] === value) {
-        delete item.scores[skillKey];
-      } else {
-        item.scores[skillKey] = value;
-      }
-      saveState();
-      render();
-    }
-
-    function updateNote(memberId, field, value) {
-      const item = getMemberItem(memberId);
-      item[field] = value;
-      saveState();
-    }
-
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `dpl-skill-review-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = "team-skills-review.json";
       a.click();
-    }
+    });
 
-    async function submitAllToSheets() {
-      const status = document.getElementById("submitStatus");
-      const reviews = [];
-
-      for (const g of GROUPS) {
-        for (const m of g.members) {
-          const item = getMemberItem(m.id);
-          if (isScored(item)) {
-            reviews.push({
-              group: g.title,
-              name: m.name,
-              role: m.role,
-              scores: item.scores,
-              canDoAlone: item.canDoAlone || "",
-              usuallyAssigned: item.usuallyAssigned || ""
-            });
-          }
-        }
-      }
+    saveAllBtn.addEventListener("click", async () => {
+      const reviews = rows
+        .map((row) => {
+          const id = row.dataset.id;
+          const rec = getRecord(id);
+          if (!hasReview(rec)) return null;
+          return {
+            group: row.dataset.group,
+            name: row.dataset.name,
+            role: row.dataset.role,
+            scores: {
+              painting: typeof rec.scores["Painting"] === "number" ? rec.scores["Painting"] : null,
+              plastering: typeof rec.scores["Plastering and GIB"] === "number" ? rec.scores["Plastering and GIB"] : null,
+              washing: typeof rec.scores["House washing"] === "number" ? rec.scores["House washing"] : null,
+              supervising: typeof rec.scores["Supervising and helping team members"] === "number"
+                ? rec.scores["Supervising and helping team members"]
+                : null
+            },
+            canDoAlone: rec.canDoAlone || "",
+            usuallyAssigned: rec.usuallyAssigned || ""
+          };
+        })
+        .filter(Boolean);
 
       if (!reviews.length) {
-        status.textContent = "No reviews scored yet.";
-        status.style.color = "#b47b00";
+        saveMsgEl.style.color = "#c78600";
+        saveMsgEl.textContent = "Tap a name and enter at least one score or note first.";
         return;
       }
 
-      status.textContent = "Saving to Google Sheets...";
-      status.style.color = "#1b4965";
+      saveAllBtn.disabled = true;
+      saveMsgEl.style.color = "#1f4e78";
+      saveMsgEl.textContent = "Saving to Google Sheets...";
 
       try {
-        await fetch(SHEETS_WEBHOOK_URL, {
+        await fetch(WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
-            submissionId: `${Date.now()}`,
-            period: "EOF Review",
+            submissionId: String(Date.now()),
             reviews
           })
         });
-        status.textContent = `Submitted ${reviews.length} reviews. Check your Google Sheet to confirm.`;
-        status.style.color = "#1f7a4c";
+        saveMsgEl.style.color = "#1d7a4c";
+        saveMsgEl.textContent = "Saved " + reviews.length + " reviews. Check your Google Sheet.";
       } catch (err) {
-        status.textContent = `Submit failed: ${err.message}`;
-        status.style.color = "#b00020";
+        saveMsgEl.style.color = "#b00020";
+        saveMsgEl.textContent = "Save failed: " + err.message;
+      } finally {
+        saveAllBtn.disabled = false;
       }
-    }
+    });
 
-    render();
+    refreshBadges();
   </script>
 </body>
 </html>
